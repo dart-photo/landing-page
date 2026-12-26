@@ -14,7 +14,8 @@ import ve from '../assets/screens/ve-su-kien.webp';
 
 const released = site.android || site.ios;
 const faq = [
-  ['Vì sao phải trả trước 100%?', 'Tiền không đến tay thợ ngay. Tiền được giữ lại và chỉ chuyển cho thợ theo hai mốc: sau buổi chụp, và sau khi bạn đồng ý ảnh rồi kiểm tra bộ ảnh gốc trong 48 giờ. Nhờ vậy bạn có chỗ dựa khi ảnh có vấn đề, còn thợ yên tâm nhận lịch.'],
+  ['Vì sao phải trả trước 100%?', 'Tiền không đến tay thợ ngay. Đối tác trung gian giữ tiền và chỉ chuyển cho thợ theo hai mốc: sau buổi chụp, và sau khi bạn đồng ý ảnh rồi kiểm tra bộ ảnh gốc trong 48 giờ. Nhờ vậy bạn có chỗ dựa khi ảnh có vấn đề, còn thợ yên tâm nhận lịch.'],
+  ['Tiền của tôi được giữ ở đâu?', 'Một đối tác trung gian thanh toán giữ tiền, không phải DartNow hay thợ. Tiền chỉ được chuyển cho thợ khi tới từng mốc, hoặc hoàn lại cho bạn theo Chính sách huỷ và hoàn tiền.'],
   ['Huỷ buổi chụp thì được hoàn bao nhiêu?', 'Huỷ trước giờ chụp từ 48 giờ trở lên được hoàn 100%, từ 24 đến 48 giờ hoàn 50%, dưới 24 giờ không hoàn. Nếu thợ huỷ, bạn được hoàn 100%. Chụp ngay có mức riêng, xem ở Chính sách huỷ và hoàn tiền.'],
   ['Không ai nhận yêu cầu Chụp ngay thì sao?', 'Bạn chọn thêm người để mời lượt mới bằng khoản đã trả, không phải trả lại lần nữa. Nếu không muốn đợi, bạn huỷ yêu cầu và được hoàn 100%.'],
   ['Khi nào tôi gọi được cho thợ?', 'Gọi, Zalo và WhatsApp mở sau khi bạn đã thanh toán. Trước đó hai bên nhắn tin trong app. Số điện thoại không hiện công khai.'],
@@ -95,9 +96,9 @@ const faq = [
   <section class="money" id="thanh-toan">
     <div class="wrap">
         <h2>Ảnh ổn thì thợ mới nhận đủ tiền</h2>
-        <p class="lead" style="margin-top:18px">Bạn trả đủ khi đặt, nhưng tiền được giữ lại. Mặc định, thợ nhận một nửa sau buổi chụp và một nửa sau khi bạn duyệt ảnh.</p>
+        <p class="lead" style="margin-top:18px">Bạn trả đủ khi đặt, nhưng tiền do một đối tác trung gian thanh toán giữ. Mặc định, thợ nhận một nửa sau buổi chụp và một nửa sau khi bạn duyệt ảnh.</p>
         <ol class="steps">
-          <li><span class="amt">100%</span><div><h3>Bạn đặt, tiền được giữ</h3><p>Trả bằng chuyển khoản QR, MoMo hoặc ZaloPay. Lúc này thợ chưa nhận khoản nào.</p></div></li>
+          <li><span class="amt">100%</span><div><h3>Bạn đặt, tiền được giữ</h3><p>Trả bằng chuyển khoản QR, MoMo hoặc ZaloPay. Đối tác trung gian giữ tiền, thợ chưa nhận khoản nào.</p></div></li>
           <li><span class="amt paid">50%</span><div><h3>Chụp xong</h3><p>Mốc đầu chuyển cho thợ sau 24 giờ, nếu bạn không báo vấn đề.</p></div></li>
           <li><span class="amt">Duyệt</span><div><h3>Bạn xem và góp ý</h3><p>Ảnh mẫu có watermark. Link bộ ảnh gốc mở khi bạn bấm đồng ý, hoặc sau 3 ngày nếu bạn không phản hồi.</p></div></li>
           <li><span class="amt paid">50%</span><div><h3>Kiểm tra bộ ảnh gốc</h3><p>Bạn có 48 giờ để báo thiếu ảnh hay link hỏng. Hết hạn mà mọi thứ ổn, mốc cuối mới được chuyển.</p></div></li>

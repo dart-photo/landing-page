@@ -8,5 +8,5 @@ Ngày 2026-12-26. Chủ dự án duyệt hướng làm trong chat cùng ngày.
 - **Cách làm:** Astro xuất HTML tĩnh (chọn). HTML thuần thì lặp header, footer; Next.js thì thừa cho trang tĩnh.
 - **Giao diện:** token nền sáng của `booking/design-system`, chữ Fraunces và Be Vietnam Pro như app. Điểm nhấn: cánh chuồn chuồn của logo sau hai điện thoại ở phần mở đầu; phần tiền theo mốc trên nền tối. Gợi ý bảng màu đen trắng của ui-ux-pro-max không dùng, để khớp thương hiệu.
 - **Thông tin thiếu:** tập trung ở `src/site.ts`, hiện thành nhãn "Chưa có: …".
-- **Chờ chủ dự án xác nhận:** đơn vị giữ tiền. Tới khi chốt, trang chỉ nói "tiền được giữ lại, chưa chuyển cho thợ".
+- **Bên giữ tiền (chủ dự án quyết 2026-12-26):** đối tác trung gian thanh toán, không phải DartNow. Còn thiếu tên đối tác.
 - **Đề xuất cần luật sư xem:** đồng ý của người giám hộ, giới hạn trách nhiệm, quyền dùng ảnh, luật áp dụng. Các mục này không có trong quy định gốc.

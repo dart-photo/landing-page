@@ -11,7 +11,7 @@ export const site = {
   address: null as string | null,
   taxCode: null as string | null,
   email: null as string | null,
-  /** Đơn vị xử lý và giữ tiền, ghi đúng tên pháp lý. */
+  /** Đối tác trung gian thanh toán giữ tiền của khách, ghi đúng tên pháp lý. */
   paymentPartner: null as string | null,
   /** Nơi đặt máy chủ (quốc gia). */
   hosting: null as string | null,

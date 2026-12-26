@@ -35,7 +35,7 @@ const toc: [string, string][] = [
   </ul>
 
   <h2 id="thanh-toan">4. Thanh toán và giữ tiền</h2>
-  <p>Khách trả 100% giá khi đặt, bằng chuyển khoản QR, MoMo hoặc ZaloPay. Tiền được giữ lại, chưa chuyển cho thợ. Đơn vị xử lý và giữ tiền: <Fact value={site.paymentPartner} label="tên và vai trò của đơn vị giữ tiền" />.</p>
+  <p>Khách trả 100% giá khi đặt, bằng chuyển khoản QR, MoMo hoặc ZaloPay. Tiền do đối tác trung gian thanh toán <Fact value={site.paymentPartner} label="tên đối tác" /> giữ, không nằm trong tài khoản của DartNow và chưa chuyển cho thợ.</p>
   <p>Tiền chuyển cho thợ theo hai mốc, mặc định mỗi mốc 50%:</p>
   <ol>
     <li><strong>Sau buổi chụp:</strong> khi thợ xác nhận đã chụp xong (hoặc tự động 24 giờ sau giờ kết thúc) và hết 24 giờ khiếu nại.</li>
