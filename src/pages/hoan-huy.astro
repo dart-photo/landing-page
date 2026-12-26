@@ -1,0 +1,66 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fact from '../components/Fact.astro';
+import { site } from '../site';
+const toc: [string, string][] = [
+  ['dat-lich', 'Buổi chụp đặt trước'], ['chup-ngay', 'Chụp ngay'], ['studio', 'Đặt với studio'], ['giao-tre', 'Giao ảnh trễ'],
+  ['ve', 'Vé sự kiện và vé vào cửa'], ['nhan-tien', 'Nhận tiền hoàn'], ['khieu-nai', 'Khiếu nại'],
+];
+---
+<Legal title="Chính sách huỷ và hoàn tiền" lead="Bạn được hoàn bao nhiêu, khi nào và về đâu. Ứng dụng luôn hiện số tiền hoàn trước khi bạn xác nhận huỷ." toc={toc}>
+  <h2 id="dat-lich">1. Buổi chụp đặt trước</h2>
+  <p>Mức hoàn tính trên toàn bộ số tiền đã trả.</p>
+  <div class="tbl" tabindex="0" role="region" aria-label="Mức hoàn buổi chụp đặt trước"><table>
+    <thead><tr><th scope="col">Trường hợp</th><th scope="col">Khách được hoàn</th></tr></thead>
+    <tbody>
+      <tr><td>Khách huỷ trước giờ chụp từ 48 giờ trở lên</td><td>100%</td></tr>
+      <tr><td>Khách huỷ trước giờ chụp từ 24 đến dưới 48 giờ</td><td>50%</td></tr>
+      <tr><td>Khách huỷ khi còn dưới 24 giờ</td><td>Không hoàn</td></tr>
+      <tr><td>Thợ từ chối, không trả lời đúng hạn, hoặc huỷ</td><td>100%</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="chup-ngay">2. Chụp ngay</h2>
+  <div class="tbl" tabindex="0" role="region" aria-label="Mức hoàn Chụp ngay"><table>
+    <thead><tr><th scope="col">Trường hợp</th><th scope="col">Khách được hoàn</th></tr></thead>
+    <tbody>
+      <tr><td>Khách huỷ khi chưa có người nhận, hoặc trong 2 phút sau khi có người nhận</td><td>100%</td></tr>
+      <tr><td>Khách huỷ khi thợ đang đến, sau 2 phút đầu</td><td>80%, phần còn lại là phí đi lại của thợ</td></tr>
+      <tr><td>Thợ đã đến và chờ 15 phút nhưng khách không có mặt</td><td>50%</td></tr>
+      <tr><td>Thợ huỷ, hoặc trễ quá 15 phút so với giờ đến dự kiến ban đầu và khách huỷ</td><td>100%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Khi chưa ai nhận, tiền không tự hoàn mà được giữ để bạn mời lượt mới. Bạn huỷ yêu cầu lúc nào thì được hoàn 100% lúc đó.</p>
+
+  <h2 id="studio">3. Đặt với studio</h2>
+  <p>Khách được huỷ và hoàn 100% khi studio quá hạn giao thợ, từ chối hoặc không trả lời yêu cầu đổi thợ trong 6 giờ, hoặc tự đổi thợ khi còn dưới 24 giờ tới buổi chụp.</p>
+
+  <h2 id="giao-tre">4. Giao ảnh trễ</h2>
+  <p>Khi thợ giao ảnh quá số ngày đã hẹn, khách được huỷ phần bàn giao và nhận lại 100% mốc thanh toán thứ hai. Thợ giữ mốc đầu vì buổi chụp đã diễn ra.</p>
+
+  <h2 id="ve">5. Vé sự kiện và vé vào cửa</h2>
+  <ul>
+    <li>Huỷ vé sự kiện trước giờ bắt đầu từ 48 giờ trở lên: hoàn 100%. Sau mốc đó: không hoàn.</li>
+    <li>Vé vào điểm chụp: hạn huỷ được hoàn 100% ghi trên trang mua vé, tính từ 00:00 của ngày tham quan. Sau hạn đó: không hoàn.</li>
+    <li>Người tổ chức huỷ sự kiện hoặc đóng cửa ngày bạn đã mua: hoàn 100%.</li>
+    <li>Mua vé kèm buổi chụp mà thợ từ chối hoặc huỷ: hoàn 100% cả hai.</li>
+  </ul>
+
+  <h2 id="nhan-tien">6. Nhận tiền hoàn</h2>
+  <ul>
+    <li>Trả bằng ví MoMo hoặc ZaloPay thì tiền hoàn về ví đó.</li>
+    <li>Trả bằng chuyển khoản thì bạn chọn hoàn về tài khoản đã chuyển hoặc tài khoản khác. Nếu bạn không chọn trong 24 giờ, tiền hoàn về tài khoản đã chuyển.</li>
+    <li>Nếu không có thông tin tài khoản đã chuyển, khoản hoàn chờ tới khi bạn khai tài khoản nhận.</li>
+    <li>Khi tiền đã gửi đi, nơi nhận không đổi được nữa.</li>
+  </ul>
+  <p>Thời gian tiền về: <Fact value={null} label="thời gian theo từng phương thức, điền khi chốt đối tác thanh toán" />.</p>
+
+  <h2 id="khieu-nai">7. Khiếu nại</h2>
+  <p>Bạn bấm “Báo vấn đề” trong chi tiết đơn:</p>
+  <ul>
+    <li>trong 24 giờ sau khi buổi chụp hoàn thành hoặc sự kiện có vé trả tiền kết thúc;</li>
+    <li>trong 48 giờ kể từ khi đồng ý ảnh, với bộ ảnh gốc.</li>
+  </ul>
+  <p>Trong lúc xử lý, tiền tiếp tục được giữ. Bằng chứng chỉ hai bên và đội hỗ trợ xem được. Kết quả có thể là chuyển cho thợ, hoàn cho khách, hoặc chia.</p>
+  <p>Cần giúp thêm: <Fact value={site.email} label="email hỗ trợ" />.</p>
+</Legal>

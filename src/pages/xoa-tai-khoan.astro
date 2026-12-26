@@ -1,0 +1,33 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fact from '../components/Fact.astro';
+import { site } from '../site';
+const toc: [string, string][] = [
+  ['trong-app', 'Xoá trong ứng dụng'], ['ngoai-app', 'Khi không mở được ứng dụng'], ['dieu-kien', 'Khi nào chưa xoá được'], ['du-lieu', 'Dữ liệu nào bị xoá'],
+];
+---
+<Legal title="Xoá tài khoản DartNow" lead="Tài khoản bị khoá ngay khi bạn yêu cầu và bị xoá hẳn sau 30 ngày." toc={toc}>
+  <h2 id="trong-app">1. Xoá trong ứng dụng</h2>
+  <ol>
+    <li>Mở <strong>Hồ sơ</strong>, vào cài đặt và chọn <strong>Quyền riêng tư &amp; dữ liệu</strong>.</li>
+    <li>Nếu cần, bấm <strong>Tạo bản sao</strong> để tải dữ liệu của bạn trước.</li>
+    <li>Chọn <strong>Xoá tài khoản</strong>, đọc phần hệ quả rồi xác nhận. Bạn có thể phải đăng nhập lại.</li>
+  </ol>
+  <p>Trong 30 ngày, đăng nhập lại và chọn khôi phục để giữ nguyên toàn bộ dữ liệu. Sau 30 ngày thì không khôi phục được.</p>
+
+  <h2 id="ngoai-app">2. Khi không mở được ứng dụng</h2>
+  <p>Gửi yêu cầu từ email đã đăng ký tới <Fact value={site.email} label="email hỗ trợ" />, tiêu đề “Xoá tài khoản DartNow”. Đội hỗ trợ sẽ xác nhận bạn là chủ tài khoản trước khi xử lý. Đừng gửi ảnh giấy tờ hay mật khẩu.</p>
+
+  <h2 id="dieu-kien">3. Khi nào chưa xoá được</h2>
+  <p>Bạn cần hoàn tất những việc sau trước. Ứng dụng liệt kê từng mục và dẫn tới chỗ xử lý.</p>
+  <ul>
+    <li>Buổi chụp, việc đăng, báo giá hoặc yêu cầu Chụp ngay còn đang chạy.</li>
+    <li>Vé của sự kiện chưa diễn ra, hoặc sự kiện bạn tổ chức còn mở.</li>
+    <li>Tiền đang giữ, đang hoàn, đang khiếu nại, hoặc thu nhập chưa chi trả.</li>
+    <li>Bạn còn là thành viên studio hoặc còn cộng tác đang mở.</li>
+  </ul>
+
+  <h2 id="du-lieu">4. Dữ liệu nào bị xoá</h2>
+  <p><strong>Bị xoá sau 30 ngày:</strong> hồ sơ, ảnh đại diện, số điện thoại, thiết bị, lịch rảnh, tài khoản nhận tiền, bài đăng, album, minh chứng giải thưởng.</p>
+  <p><strong>Được giữ dạng ẩn danh:</strong> chứng từ thanh toán và hoàn tiền, hợp đồng đặt chụp, tin nhắn phía người nhận và đánh giá công khai. Tên hiển thị đổi thành “Người dùng đã xoá”. Mã băm của số định danh có thể được giữ theo thời hạn của luật thuế để chống tạo lại tài khoản gian lận.</p>
+</Legal>

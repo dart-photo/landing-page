@@ -1,0 +1,99 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fact from '../components/Fact.astro';
+import { site, href } from '../site';
+const toc: [string, string][] = [
+  ['ai', 'Ai chịu trách nhiệm'], ['thu-thap', 'Dữ liệu được thu thập'], ['vi-tri', 'Vị trí'], ['dinh-danh', 'Dữ liệu xác minh danh tính'],
+  ['muc-dich', 'Mục đích sử dụng'], ['chia-se', 'Ai nhận được dữ liệu'], ['quang-cao', 'Quảng cáo'], ['luu-tru', 'Thời gian lưu'],
+  ['quyen', 'Quyền của bạn'], ['tre-em', 'Trẻ em'], ['bao-mat', 'Bảo mật'], ['trang-web', 'Trang web này'], ['lien-he', 'Thay đổi và liên hệ'],
+];
+---
+<Legal title="Chính sách quyền riêng tư" lead="DartNow thu thập dữ liệu gì, dùng vào việc gì, chia sẻ với ai và bạn kiểm soát ra sao." toc={toc}>
+  <h2 id="ai">1. Ai chịu trách nhiệm</h2>
+  <p>Bên kiểm soát dữ liệu cá nhân là <Fact value={site.operator} label="tên đơn vị vận hành" />, địa chỉ <Fact value={site.address} label="địa chỉ" />. Chính sách này theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và áp dụng cho ứng dụng DartNow, trang quản lý trên web và trang giới thiệu này.</p>
+
+  <h2 id="thu-thap">2. Dữ liệu được thu thập</h2>
+  <div class="tbl" tabindex="0" role="region" aria-label="Các loại dữ liệu được thu thập"><table>
+    <thead><tr><th scope="col">Nhóm</th><th scope="col">Gồm những gì</th></tr></thead>
+    <tbody>
+      <tr><td>Tài khoản</td><td>Tên, ảnh đại diện, email, cách đăng nhập (gồm Google hoặc Facebook nếu bạn chọn), số điện thoại, Zalo hoặc WhatsApp bạn khai</td></tr>
+      <tr><td>Giao dịch</td><td>Đơn chụp, báo giá, vé, địa điểm hẹn, lịch sử thanh toán, hoàn tiền và khiếu nại</td></tr>
+      <tr><td>Tài khoản ngân hàng</td><td>Thông tin nhận tiền hoặc nhận hoàn. Số tài khoản được mã hoá</td></tr>
+      <tr><td>Nội dung</td><td>Bài đăng, album, ảnh mẫu, tin nhắn, đánh giá, ảnh bằng chứng khi khiếu nại</td></tr>
+      <tr><td>Hồ sơ nghề</td><td>Với thợ và studio: kỹ năng, khu vực, gói giá, lịch rảnh, giải thưởng, giấy tờ kinh doanh</td></tr>
+      <tr><td>Thiết bị</td><td>Mã nhận thông báo, hệ điều hành, phiên đăng nhập, dữ liệu kỹ thuật để chống giả mạo ứng dụng</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ứng dụng chỉ xin quyền máy ảnh khi bạn quét mã hoặc chụp ảnh gửi đi, và chỉ nhận ảnh bạn chọn từ thư viện.</p>
+
+  <h2 id="vi-tri">3. Vị trí</h2>
+  <ul>
+    <li><strong>Gợi ý gần bạn:</strong> app dùng vị trí để sắp xếp thợ, điểm chụp và sự kiện theo khoảng cách. Bạn có thể từ chối và chọn khu vực bằng tay.</li>
+    <li><strong>Chụp ngay:</strong> điểm hẹn của khách được lưu cùng yêu cầu. Vị trí của thợ được gửi lên máy chủ khi thợ bật Live Shutter, để tìm người ở gần và cho khách thấy thợ đang đến.</li>
+    <li><strong>Tìm nhau trên bản đồ:</strong> chỉ hoạt động khi bạn chọn chia sẻ. Lịch sử vị trí này không được lưu.</li>
+  </ul>
+  <p>Bạn tắt quyền vị trí bất cứ lúc nào trong cài đặt điện thoại. Khi đó Chụp ngay không dùng được.</p>
+
+  <h2 id="dinh-danh">4. Dữ liệu xác minh danh tính</h2>
+  <p>Chỉ người muốn nhận đơn mới cần xác minh, qua VNeID hoặc chip CCCD. DartNow lưu họ tên, ngày sinh, giới tính (nếu có) và số định danh dạng mã hoá. DartNow <strong>không lưu ảnh selfie, video kiểm tra người thật hay dữ liệu chip thô</strong>. Dữ liệu này chỉ dùng để xác minh, chống trùng tài khoản và khấu trừ thuế.</p>
+  <p>Với hộ kinh doanh, mã số thuế có thể trùng số định danh cá nhân. Mã này được dùng để đối chiếu chủ hộ.</p>
+
+  <h2 id="muc-dich">5. Mục đích sử dụng</h2>
+  <ul>
+    <li>Thực hiện đơn chụp, thanh toán, bàn giao, hoàn tiền và khiếu nại.</li>
+    <li>Gợi ý thợ, điểm chụp và sự kiện phù hợp.</li>
+    <li>Gửi thông báo về đơn và tin nhắn; bạn chọn được loại muốn nhận.</li>
+    <li>Kiểm duyệt nội dung, chống gian lận, giữ an toàn. Ảnh và tin nhắn có thể được quét tự động để tìm thông tin liên hệ đăng trái quy định.</li>
+    <li>Thực hiện nghĩa vụ thuế, kế toán và yêu cầu hợp pháp của cơ quan nhà nước.</li>
+  </ul>
+  <p>DartNow không bán dữ liệu cá nhân của bạn.</p>
+
+  <h2 id="chia-se">6. Ai nhận được dữ liệu</h2>
+  <ul>
+    <li><strong>Người dùng khác:</strong> hồ sơ công khai, bài đăng và đánh giá. Số điện thoại không hiện công khai và chỉ mở cho bên kia sau khi đơn đã thanh toán.</li>
+    <li><strong>Google Firebase:</strong> đăng nhập, thông báo đẩy và chống giả mạo ứng dụng.</li>
+    <li><strong>Google hoặc Facebook:</strong> khi bạn chọn đăng nhập bằng dịch vụ đó.</li>
+    <li><strong>Google Cloud Vision:</strong> kiểm tra ảnh công khai, khi tính năng này được bật.</li>
+    <li><strong>Cloudflare:</strong> phân phối ảnh công khai và bảo vệ kết nối.</li>
+    <li><strong>Đơn vị thanh toán:</strong> <Fact value={site.paymentPartner} label="tên đơn vị thanh toán" />, nhận thông tin cần để thu, chi và hoàn tiền.</li>
+    <li><strong>Cơ quan nhà nước:</strong> khi pháp luật yêu cầu.</li>
+  </ul>
+  <p>Máy chủ chính đặt tại <Fact value={site.hosting} label="quốc gia đặt máy chủ" />. Một số nhà cung cấp trên xử lý dữ liệu ngoài Việt Nam.</p>
+
+  <h2 id="quang-cao">7. Quảng cáo</h2>
+  <p>Ứng dụng có thể hiện quảng cáo của đối tác hoặc của Google AdMob, ví dụ trong lúc chờ thợ nhận đơn. DartNow yêu cầu AdMob chỉ hiện quảng cáo không cá nhân hoá. AdMob vẫn có thể nhận dữ liệu thiết bị cơ bản để phân phối quảng cáo và chống gian lận.</p>
+
+  <h2 id="luu-tru">8. Thời gian lưu</h2>
+  <div class="tbl" tabindex="0" role="region" aria-label="Thời gian lưu dữ liệu"><table>
+    <thead><tr><th scope="col">Dữ liệu</th><th scope="col">Thời gian</th></tr></thead>
+    <tbody>
+      <tr><td>Thông báo trong app</td><td>90 ngày</td></tr>
+      <tr><td>Ảnh mẫu bàn giao</td><td>90 ngày</td></tr>
+      <tr><td>Giấy đăng ký kinh doanh, minh chứng giải thưởng</td><td>30 ngày sau khi có quyết định duyệt</td></tr>
+      <tr><td>Hồ sơ và nội dung tài khoản</td><td>Tới khi bạn xoá tài khoản, cộng 30 ngày khôi phục</td></tr>
+      <tr><td>Chứng từ thanh toán, hợp đồng đặt chụp</td><td>Theo thời hạn của pháp luật kế toán và thuế, dạng ẩn danh sau khi xoá tài khoản</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="quyen">9. Quyền của bạn</h2>
+  <ul>
+    <li><strong>Xem và sửa</strong> thông tin trong hồ sơ.</li>
+    <li><strong>Tải bản sao dữ liệu</strong> dạng JSON trong mục Quyền riêng tư &amp; dữ liệu, mỗi 24 giờ một lần. Link tải có hiệu lực 7 ngày.</li>
+    <li><strong>Ẩn hồ sơ</strong> khỏi gợi ý và tìm kiếm.</li>
+    <li><strong>Rút lại đồng ý</strong> với vị trí, máy ảnh, ảnh và thông báo trong cài đặt điện thoại.</li>
+    <li><strong>Xoá tài khoản</strong> theo <a href={href('xoa-tai-khoan/')}>hướng dẫn này</a>.</li>
+    <li><strong>Phản đối, hạn chế xử lý hoặc khiếu nại</strong> bằng cách liên hệ DartNow hoặc cơ quan bảo vệ dữ liệu cá nhân có thẩm quyền.</li>
+  </ul>
+
+  <h2 id="tre-em">10. Trẻ em</h2>
+  <p>DartNow không hướng tới việc trẻ em tự sử dụng. Khi buổi chụp có trẻ em, cha mẹ hoặc người giám hộ là người đặt và đồng ý về việc dùng ảnh. Nếu bạn cho rằng dữ liệu của trẻ được cung cấp khi chưa có sự đồng ý, hãy liên hệ để được xoá.</p>
+
+  <h2 id="bao-mat">11. Bảo mật</h2>
+  <p>Kết nối được mã hoá. Số định danh và số tài khoản ngân hàng được mã hoá khi lưu. Ảnh công khai được gỡ siêu dữ liệu, gồm cả toạ độ chụp. Nhân viên chỉ xem được dữ liệu cần cho công việc. Nếu có sự cố ảnh hưởng tới bạn, DartNow thông báo theo quy định pháp luật.</p>
+
+  <h2 id="trang-web">12. Trang web này</h2>
+  <p>Trang giới thiệu này không đặt cookie, không có công cụ theo dõi và không có biểu mẫu thu thập dữ liệu. Trang chạy trên GitHub Pages; GitHub có thể ghi địa chỉ IP của người truy cập vì lý do bảo mật.</p>
+
+  <h2 id="lien-he">13. Thay đổi và liên hệ</h2>
+  <p>Khi chính sách có thay đổi quan trọng, DartNow thông báo trong ứng dụng và xin lại đồng ý nếu pháp luật yêu cầu. Câu hỏi về dữ liệu cá nhân gửi tới <Fact value={site.email} label="email hỗ trợ" />.</p>
+</Legal>

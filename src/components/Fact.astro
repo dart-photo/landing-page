@@ -1,0 +1,5 @@
+---
+interface Props { value: string | null; label: string }
+const { value, label } = Astro.props;
+---
+{value ?? <mark class="missing">Chưa có: {label}</mark>}

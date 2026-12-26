@@ -1,0 +1,20 @@
+---
+import Base from './Base.astro';
+import { site, legalIsDraft } from '../site';
+interface Props { title: string; lead: string; toc: [string, string][] }
+const { title, lead, toc } = Astro.props;
+---
+<Base title={`${title} | ${site.name}`} description={lead} noindex={legalIsDraft}>
+  <div class="wrap legal">
+    <header class="legal-head">
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <p class="muted">Cập nhật {site.legalUpdated}</p>
+      {legalIsDraft && (
+        <p class="draft"><strong>Bản nháp, chưa có hiệu lực.</strong> Văn bản còn thiếu thông tin đơn vị vận hành và chưa được luật sư rà soát.</p>
+      )}
+    </header>
+    <nav class="toc" aria-label="Mục lục"><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+    <article class="prose"><slot /></article>
+  </div>
+</Base>

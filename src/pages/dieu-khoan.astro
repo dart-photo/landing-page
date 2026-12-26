@@ -1,0 +1,105 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fact from '../components/Fact.astro';
+import { site, href } from '../site';
+const toc: [string, string][] = [
+  ['chung', 'Về DartNow và các bên'], ['tai-khoan', 'Tài khoản'], ['dat-lich', 'Đặt lịch và Chụp ngay'],
+  ['thanh-toan', 'Thanh toán và giữ tiền'], ['ban-giao', 'Bàn giao ảnh'], ['huy', 'Huỷ, hoàn tiền, khiếu nại'],
+  ['tho', 'Quy định cho thợ và studio'], ['su-kien', 'Sự kiện và vé'], ['ban-quyen', 'Nội dung và bản quyền'],
+  ['ung-xu', 'Hành vi không được phép'], ['trach-nhiem', 'Trách nhiệm'], ['thay-doi', 'Thay đổi và liên hệ'],
+];
+---
+<Legal title="Điều khoản sử dụng" lead="Quy định giữa bạn và DartNow khi tìm thợ, đặt lịch, nhận việc hoặc bán vé trên ứng dụng." toc={toc}>
+  <h2 id="chung">1. Về DartNow và các bên</h2>
+  <p>DartNow là ứng dụng kết nối người cần chụp ảnh với thợ ảnh, nhiếp ảnh gia và studio. Ứng dụng do <Fact value={site.operator} label="tên đơn vị vận hành" /> vận hành, mã số thuế <Fact value={site.taxCode} label="mã số thuế" />, địa chỉ <Fact value={site.address} label="địa chỉ" />.</p>
+  <p>Trong văn bản này, “khách” là người đặt chụp hoặc mua vé; “thợ” gồm thợ ảnh, nhiếp ảnh gia và studio. Dịch vụ chụp ảnh do thợ thực hiện. DartNow cung cấp công cụ tìm kiếm, đặt lịch, thanh toán, bàn giao và giải quyết khiếu nại.</p>
+  <p>Khi tạo tài khoản, bạn đồng ý với điều khoản này và đã đọc <a href={href('quyen-rieng-tu/')}>Chính sách quyền riêng tư</a>.</p>
+
+  <h2 id="tai-khoan">2. Tài khoản</h2>
+  <ul>
+    <li>Bạn cung cấp thông tin đúng, giữ an toàn cách đăng nhập và chịu trách nhiệm về hoạt động trên tài khoản của mình.</li>
+    <li>Khách cần có số điện thoại để đặt lịch.</li>
+    <li>Người chưa đủ tuổi tự giao kết theo pháp luật cần được cha mẹ hoặc người giám hộ đồng ý khi đặt và khi thanh toán.</li>
+    <li>Mỗi người chỉ có một tài khoản nhận đơn.</li>
+    <li>Bạn có thể xoá tài khoản bất cứ lúc nào nếu không còn giao dịch dở dang. Xem <a href={href('xoa-tai-khoan/')}>hướng dẫn xoá tài khoản</a>.</li>
+  </ul>
+
+  <h2 id="dat-lich">3. Đặt lịch và Chụp ngay</h2>
+  <ul>
+    <li><strong>Đặt lịch:</strong> khách chọn gói, ngày giờ, địa điểm và thanh toán. Nếu thợ từ chối hoặc không trả lời đúng hạn, khách được hoàn 100%. Khách có thể chọn tối đa 2 thợ dự phòng.</li>
+    <li><strong>Chụp ngay:</strong> giá gói cố định và được khoá khi gửi yêu cầu. Khách mời từ 1 đến 5 thợ, mỗi lời mời có hiệu lực 60 giây, người nhận đầu tiên được việc. Nếu chưa ai nhận, tiền tiếp tục được giữ để khách mời lượt mới hoặc huỷ và nhận lại 100%.</li>
+    <li><strong>Đăng việc:</strong> khi khách chọn một báo giá và thanh toán, báo giá đó trở thành lịch chụp.</li>
+    <li><strong>Đổi lịch:</strong> chỉ có hiệu lực khi cả hai bên đồng ý.</li>
+    <li><strong>Đặt với studio:</strong> studio báo thợ chụp chậm nhất 24 giờ trước buổi chụp; nếu đặt khi còn dưới 24 giờ, studio có 2 giờ để giao thợ và không muộn hơn giờ bắt đầu. Khách được xin đổi thợ một lần, studio trả lời trong 6 giờ.</li>
+    <li><strong>Liên hệ:</strong> gọi, Zalo và WhatsApp chỉ mở sau khi thanh toán. Trước đó hai bên trao đổi trong ứng dụng.</li>
+  </ul>
+
+  <h2 id="thanh-toan">4. Thanh toán và giữ tiền</h2>
+  <p>Khách trả 100% giá khi đặt, bằng chuyển khoản QR, MoMo hoặc ZaloPay. Tiền được giữ lại, chưa chuyển cho thợ. Đơn vị xử lý và giữ tiền: <Fact value={site.paymentPartner} label="tên và vai trò của đơn vị giữ tiền" />.</p>
+  <p>Tiền chuyển cho thợ theo hai mốc, mặc định mỗi mốc 50%:</p>
+  <ol>
+    <li><strong>Sau buổi chụp:</strong> khi thợ xác nhận đã chụp xong (hoặc tự động 24 giờ sau giờ kết thúc) và hết 24 giờ khiếu nại.</li>
+    <li><strong>Sau bàn giao:</strong> khi khách đồng ý ảnh và hết 48 giờ kiểm tra bộ ảnh gốc.</li>
+  </ol>
+  <p>Với chuyển khoản QR, khách chuyển đúng số tiền và nội dung trong 15 phút. Khoản chuyển thiếu, thừa hoặc sau khi mã hết hạn được hoàn về tài khoản đã chuyển.</p>
+
+  <h2 id="ban-giao">5. Bàn giao ảnh</h2>
+  <ul>
+    <li>Thợ gửi từ 3 đến 20 ảnh mẫu có watermark. Link bộ ảnh gốc được che cho tới khi khách đồng ý ảnh.</li>
+    <li>Hai bên trao đổi màu sắc và chỉnh sửa trên ảnh mẫu. Số vòng sửa miễn phí (0 đến 5) ghi trong gói hoặc báo giá. Hết lượt, khách có thể đồng ý, xin thêm vòng hoặc mở khiếu nại.</li>
+    <li>Nếu khách không phản hồi trong 3 ngày kể từ lần gửi ảnh mẫu gần nhất, hệ thống tự ghi nhận đồng ý.</li>
+    <li>Khi link mở, khách có 48 giờ để báo thiếu ảnh, ảnh khác mẫu hoặc link hỏng.</li>
+    <li>Nếu thợ tự gửi link qua kênh khác trước khi khách đồng ý, thợ tự chịu rủi ro của việc đó.</li>
+  </ul>
+
+  <h2 id="huy">6. Huỷ, hoàn tiền và khiếu nại</h2>
+  <p>Các mức hoàn và thời hạn nằm trong <a href={href('hoan-huy/')}>Chính sách huỷ và hoàn tiền</a>, là một phần của điều khoản này. Trong lúc khiếu nại, tiền tiếp tục được giữ. Đội hỗ trợ xem bằng chứng của hai bên rồi quyết định chuyển cho thợ, hoàn cho khách, hoặc chia. Quyết định này không làm mất quyền khởi kiện hay khiếu nại tới cơ quan có thẩm quyền của các bên.</p>
+
+  <h2 id="tho">7. Quy định cho thợ và studio</h2>
+  <h3>Xác minh</h3>
+  <ul>
+    <li>Để nhận đơn, thợ xác minh số điện thoại và danh tính, đóng phí xác minh (thợ ảnh 99.000đ, studio 299.000đ) và đồng ý quy định nhận việc.</li>
+    <li>Phí xác minh không hoàn. Nếu bị từ chối, thợ được sửa và gửi lại miễn phí một lần.</li>
+    <li>DartNow có thể thu hồi xác minh khi phát hiện gian lận. Các đơn đang chạy khi đó được xử lý theo quy trình khiếu nại.</li>
+  </ul>
+  <h3>Chi trả, thuế và phí</h3>
+  <ul>
+    <li>Tiền đủ điều kiện được chi tự động mỗi ngày vào tài khoản đã xác minh; lần chi đầu của mỗi tài khoản do nhân viên duyệt. Tên chủ tài khoản phải khớp tên đã xác minh. Đổi tài khoản cần mã OTP và có hiệu lực sau 72 giờ.</li>
+    <li>Với thợ cá nhân, nền tảng khấu trừ và nộp thay thuế trên phần chi trả theo quy định hiện hành.</li>
+    <li>DartNow hiện không thu hoa hồng. Nếu áp dụng, DartNow báo trước 30 ngày và chỉ tính cho đơn tạo sau ngày hiệu lực. Phí cổng thanh toán và phí chi do nền tảng chịu.</li>
+  </ul>
+  <h3>Studio và thành viên</h3>
+  <ul>
+    <li>Studio chịu trách nhiệm bàn giao ảnh và hạn giao với đơn của studio. Tiền trả cho studio; studio tự chia với thợ.</li>
+    <li>Một thợ thuộc tối đa một studio cùng lúc và vẫn nhận đơn cá nhân. Sau khi rời studio, thợ chờ 7 ngày mới vào studio khác. Không thể rời khi còn việc được giao chưa xong.</li>
+    <li>Studio chưa xác minh doanh nghiệp có tối đa 3 thợ, đã xác minh có tối đa 30 thợ.</li>
+  </ul>
+
+  <h2 id="su-kien">8. Sự kiện và vé</h2>
+  <p>Người tổ chức chịu trách nhiệm về nội dung, địa điểm và an toàn của sự kiện. Mỗi vé có một mã QR và chỉ dùng được một lần. Người tổ chức huỷ sự kiện hoặc đóng cửa ngày đã bán vé thì người mua được hoàn 100%.</p>
+
+  <h2 id="ban-quyen">9. Nội dung và bản quyền</h2>
+  <ul>
+    <li>Bạn giữ quyền với nội dung mình đăng. Bạn cho phép DartNow lưu trữ, xử lý và hiển thị nội dung đó để vận hành ứng dụng.</li>
+    <li>Quyền sử dụng bộ ảnh chụp theo thoả thuận giữa khách và thợ trong gói hoặc báo giá. Thợ cần được người trong ảnh đồng ý trước khi đăng ảnh của họ.</li>
+    <li>Đánh giá phải dựa trên buổi chụp có thật, dài từ 10 đến 1.000 ký tự, và không sửa hay xoá được sau khi gửi.</li>
+  </ul>
+
+  <h2 id="ung-xu">10. Hành vi không được phép</h2>
+  <ul>
+    <li>Mạo danh, dùng giấy tờ giả, tạo giao dịch hoặc đánh giá giả.</li>
+    <li>Gạ gẫm, môi giới mại dâm, quấy rối, đe doạ, hoặc đăng nội dung xâm hại trẻ em.</li>
+    <li>Đăng số điện thoại, tài khoản mạng xã hội hay mã QR để né thanh toán trong ứng dụng.</li>
+    <li>Đăng ảnh không có quyền sử dụng, hoặc ảnh riêng tư của người khác khi chưa được đồng ý.</li>
+    <li>Can thiệp, thu thập dữ liệu hàng loạt hoặc làm gián đoạn hệ thống.</li>
+  </ul>
+  <p>Tuỳ mức độ, DartNow có thể gỡ nội dung, hạn chế hoặc khoá tài khoản và báo cơ quan chức năng. Bạn có thể báo cáo và chặn người khác ngay trong ứng dụng.</p>
+
+  <h2 id="trach-nhiem">11. Trách nhiệm</h2>
+  <p>Thợ chịu trách nhiệm về chất lượng buổi chụp và ảnh giao cho khách. DartNow chịu trách nhiệm về phần dịch vụ mình cung cấp theo pháp luật Việt Nam. Không điều khoản nào ở đây loại trừ quyền mà pháp luật bảo vệ người tiêu dùng dành cho bạn.</p>
+  <p>Không bên nào chịu trách nhiệm cho việc chậm trễ do sự kiện bất khả kháng như thiên tai hoặc quyết định của cơ quan nhà nước, miễn là đã báo cho bên kia sớm nhất có thể.</p>
+
+  <h2 id="thay-doi">12. Thay đổi và liên hệ</h2>
+  <p>Khi điều khoản có thay đổi quan trọng, DartNow thông báo trong ứng dụng trước ngày áp dụng. Đơn đã đặt theo điều khoản tại thời điểm đặt. Điều khoản này theo pháp luật Việt Nam.</p>
+  <p>Liên hệ: <Fact value={site.email} label="email hỗ trợ" />.</p>
+</Legal>
