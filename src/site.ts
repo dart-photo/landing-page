@@ -7,7 +7,7 @@ export const site = {
   headline: 'Bạn alo là có ngay photo',
   description:
     'DartNow giúp bạn gọi thợ ảnh ở gần tới chụp ngay, hoặc đặt lịch với thợ và studio đã xác minh. Tiền chỉ chuyển cho thợ theo từng mốc.',
-  operator: null as string | null,
+  operator: 'Dart-Photo-Co' as string | null,
   address: null as string | null,
   taxCode: null as string | null,
   email: null as string | null,

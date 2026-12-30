@@ -8,7 +8,8 @@ interface Props { title: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex = false } = Astro.props;
 const nav = [
   ['#tinh-nang', 'Tính năng'],
-  ['#thanh-toan', 'Tiền được giữ thế nào'],
+  ['#thanh-toan', 'Thanh toán'],
+  ['#danh-gia', 'Cà chua và gạch'],
   ['#cho-tho', 'Cho thợ và studio'],
   ['#hoi-dap', 'Hỏi đáp'],
 ];
@@ -25,6 +26,16 @@ const nav = [
     <link rel="icon" type="image/svg+xml" href={href('logo.svg')} />
     <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
     <meta name="theme-color" content="#FBFAF7" />
+    <script is:inline>
+      // Chạy trước khi vẽ để không nháy nền. Chưa chọn thì theo cài đặt của máy.
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name=theme-color]').content = dark ? '#031A0D' : '#FBFAF7';
+      })();
+    </script>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -38,10 +49,15 @@ const nav = [
       <div class="wrap bar-in">
         <a class="brand" href={href()}><img src={href('logo.svg')} alt="" width="36" height="36" />{site.name}</a>
         <nav class="nav-wide" aria-label="Chính">{nav.map(([h, t]) => <a href={href(h)}>{t}</a>)}</nav>
-        <details class="nav-small">
-          <summary>Menu</summary>
-          <nav aria-label="Chính, màn hình nhỏ">{nav.map(([h, t]) => <a href={href(h)}>{t}</a>)}</nav>
-        </details>
+        <div class="bar-act">
+          <button type="button" class="theme" aria-label="Đổi nền sáng tối">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /><g class="i-sun"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" /></g></svg>
+          </button>
+          <details class="nav-small">
+            <summary>Menu</summary>
+            <nav aria-label="Chính, màn hình nhỏ">{nav.map(([h, t]) => <a href={href(h)}>{t}</a>)}</nav>
+          </details>
+        </div>
       </div>
     </header>
     <main id="noi-dung" tabindex="-1"><slot /></main>
@@ -64,6 +80,25 @@ const nav = [
       </div>
     </footer>
     <script>
+      const root = document.documentElement;
+      const themeBtn = document.querySelector<HTMLButtonElement>('.theme')!;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+      const label = () => themeBtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối');
+      function setTheme(dark: boolean) {
+        root.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = dark ? '#031A0D' : '#FBFAF7';
+        label();
+        dispatchEvent(new Event('themechange'));
+      }
+      label();
+      themeBtn.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+        setTheme(dark);
+      });
+      system.addEventListener('change', () => { if (!stored()) setTheme(system.matches); });
+
       const menu = document.querySelector<HTMLDetailsElement>('.nav-small');
       menu?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.open = false; });
       document.addEventListener('keydown', (e) => {

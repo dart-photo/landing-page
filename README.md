@@ -19,3 +19,9 @@ npm run build && npm run check   # build rồi kiểm tra liên kết, ảnh, ti
 ## Nguồn nội dung
 
 Quy định lấy từ `docs/legal/terms-and-help-notes.md` trong repo `booking`. Khi quy định ở đó đổi, sửa trang tương ứng và `legalUpdated` trong `src/site.ts`. Màn hình trong `src/assets/screens/` chụp từ `docs/design/ui-mock.html` của repo `booking`, nền sáng.
+
+## Nền sáng, nền tối và cảnh 3D
+
+- Màu khai báo ở đầu `src/styles/global.css`. Mặc định theo máy, nút ở đầu trang ghi đè và lưu trong trình duyệt.
+- Mỗi màn hình app có hai tệp trong `src/assets/screens`: `ten.webp` và `ten-dark.webp`.
+- Cảnh Three.js nằm ở `src/scripts` (`hero`, `rate-scene`, `terrain`), chỉ tải khi sắp cuộn tới, dừng khi khuất màn hình và đứng yên khi máy bật giảm chuyển động. Không có WebGL thì trang dùng hình phẳng.

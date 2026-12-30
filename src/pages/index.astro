@@ -3,14 +3,6 @@ import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
 import Fact from '../components/Fact.astro';
 import { site, href } from '../site';
-import chupNgay from '../assets/screens/chup-ngay.webp';
-import chonTho from '../assets/screens/chon-tho.webp';
-import dangDen from '../assets/screens/dang-den.webp';
-import banGiao from '../assets/screens/ban-giao.webp';
-import baoGia from '../assets/screens/bao-gia.webp';
-import banDo from '../assets/screens/ban-do.webp';
-import thuNhap from '../assets/screens/thu-nhap.webp';
-import ve from '../assets/screens/ve-su-kien.webp';
 
 const released = site.android || site.ios;
 const faq = [
@@ -20,7 +12,7 @@ const faq = [
   ['Không ai nhận yêu cầu Chụp ngay thì sao?', 'Bạn chọn thêm người để mời lượt mới bằng khoản đã trả, không phải trả lại lần nữa. Nếu không muốn đợi, bạn huỷ yêu cầu và được hoàn 100%.'],
   ['Khi nào tôi gọi được cho thợ?', 'Gọi, Zalo và WhatsApp mở sau khi bạn đã thanh toán. Trước đó hai bên nhắn tin trong app. Số điện thoại không hiện công khai.'],
   ['Muốn sửa ảnh thì làm thế nào?', 'Bạn góp ý ngay trên ảnh mẫu. Số vòng sửa miễn phí ghi trong gói bạn đặt. Hết lượt, bạn có thể đồng ý ảnh, xin thêm một vòng, hoặc mở khiếu nại.'],
-  ['Cà chua và gạch là gì?', 'Đó là cách đánh giá trong DartNow. Cà chua là hài lòng, gạch là chưa hài lòng. Hồ sơ thợ hiện tỉ lệ cà chua. Mỗi buổi chụp chỉ đánh giá một lần và không sửa được.'],
+  ['Cà chua và gạch là gì?', 'Đó là cách đánh giá trong DartNow. Cà chua là hài lòng, gạch là chưa hài lòng. Bấm từ 1 đến 10 lần để nói mức độ. Hồ sơ thợ hiện tỉ lệ cà chua. Mỗi buổi chụp chỉ đánh giá một lần và không sửa được.'],
 ];
 ---
 <Base title={`${site.name}: ${site.headline}`}>
@@ -36,13 +28,19 @@ const faq = [
           {!released && <p class="muted"><strong>Sắp ra mắt</strong> trên Android, sau đó tới iPhone.</p>}
         </div>
       </div>
-      <div class="stage">
+      <div class="stage" data-hero>
         <svg class="wings" viewBox="0 0 1254 1254" aria-hidden="true">
-          <path fill="#ffc266" d="M1392 1065C1211 701 943 262 662 79 465-50 309 33 304 204c-2 225 353 610 956 1038L2000 2100V2290Z" />
-          <path fill="#66e0c2" d="M1230 1292C909 1089 472 930 217 927 10 932-53 1143 132 1276c222 163 707 136 1081 104Z" />
+          <path class="w1" d="M1392 1065C1211 701 943 262 662 79 465-50 309 33 304 204c-2 225 353 610 956 1038L2000 2100V2290Z" />
+          <path class="w2" d="M1230 1292C909 1089 472 930 217 927 10 932-53 1143 132 1276c222 163 707 136 1081 104Z" />
         </svg>
-        <Phone class="back" src={dangDen} eager alt="Màn hình Đang đến: bản đồ có đường đi của thợ tới điểm hẹn, còn khoảng 9 phút." />
-        <Phone class="front" src={chonTho} eager alt="Màn hình chọn thợ: thẻ ảnh của từng thợ kèm tỉ lệ hài lòng, số buổi đã chụp và khoảng cách." />
+        <div class="stage-phone"><Phone name="dang-den" eager alt="Màn hình Đang đến: bản đồ có đường đi của thợ tới điểm hẹn, còn khoảng 9 phút." /></div>
+        <canvas aria-hidden="true"></canvas>
+        <div class="stage-act">
+          <button type="button" class="chip" data-shoot>Bấm máy thử</button>
+          <button type="button" class="chip round" data-pause aria-pressed="false" aria-label="Tạm dừng chuyển động">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="i-play" d="M8 5v14l11-7z" /></svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -63,7 +61,7 @@ const faq = [
           <li>Theo dõi thợ trên bản đồ và giờ đến dự kiến</li>
         </ul>
       </div>
-      <div class="way-pic sun"><Phone src={chupNgay} alt="Màn hình Chụp ngay: chọn điểm hẹn, gói 30 phút, 1 giờ hoặc 2 giờ, và kiểu chụp." /></div>
+      <div class="way-pic sun"><Phone name="chup-ngay" alt="Màn hình Chụp ngay: chọn điểm hẹn, gói 30 phút, 1 giờ hoặc 2 giờ, và kiểu chụp." /></div>
     </div>
 
     <div class="way">
@@ -76,7 +74,7 @@ const faq = [
           <li>Xem ảnh mẫu và góp ý trước khi nhận bộ ảnh gốc</li>
         </ul>
       </div>
-      <div class="way-pic mint"><Phone src={banGiao} alt="Màn hình Bàn giao: 12 ảnh mẫu có watermark, link ảnh gốc còn khoá, nút Đồng ý ảnh và Yêu cầu chỉnh sửa." /></div>
+      <div class="way-pic mint"><Phone name="ban-giao" alt="Màn hình Bàn giao: 12 ảnh mẫu có watermark, link ảnh gốc còn khoá, nút Đồng ý ảnh và Yêu cầu chỉnh sửa." /></div>
     </div>
 
     <div class="way">
@@ -89,7 +87,7 @@ const faq = [
           <li>Chọn xong, báo giá trở thành lịch chụp</li>
         </ul>
       </div>
-      <div class="way-pic leaf"><Phone src={baoGia} alt="Màn hình 5 báo giá: mỗi thẻ có giá, số ảnh chỉnh, số ngày giao và số lần sửa." /></div>
+      <div class="way-pic leaf"><Phone name="bao-gia" alt="Màn hình 5 báo giá: mỗi thẻ có giá, số ảnh chỉnh, số ngày giao và số lần sửa." /></div>
     </div>
   </section>
 
@@ -100,29 +98,71 @@ const faq = [
         <ol class="steps">
           <li><span class="amt">100%</span><div><h3>Bạn đặt, tiền được giữ</h3><p>Trả bằng chuyển khoản QR, MoMo hoặc ZaloPay. Đối tác trung gian giữ tiền, thợ chưa nhận khoản nào.</p></div></li>
           <li><span class="amt paid">50%</span><div><h3>Chụp xong</h3><p>Mốc đầu chuyển cho thợ sau 24 giờ, nếu bạn không báo vấn đề.</p></div></li>
-          <li><span class="amt">Duyệt</span><div><h3>Bạn xem và góp ý</h3><p>Ảnh mẫu có watermark. Link bộ ảnh gốc mở khi bạn bấm đồng ý, hoặc sau 3 ngày nếu bạn không phản hồi.</p></div></li>
+          <li><span class="amt">Duyệt</span><div><h3>Bạn xem và góp ý</h3><p>Thợ gửi bạn vài tấm xem trước, có đóng dấu chìm. Ưng thì bấm đồng ý để mở trọn bộ ảnh gốc. Bạn bận quên trả lời thì sau 3 ngày ảnh tự mở.</p></div></li>
           <li><span class="amt paid">50%</span><div><h3>Kiểm tra bộ ảnh gốc</h3><p>Bạn có 48 giờ để báo thiếu ảnh hay link hỏng. Hết hạn mà mọi thứ ổn, mốc cuối mới được chuyển.</p></div></li>
         </ol>
         <p class="money-note"><a href={href('hoan-huy/')}>Xem đủ các mức huỷ và hoàn tiền</a></p>
     </div>
   </section>
 
-  <section class="section wrap">
-    <div class="head">
-      <h2>Chưa biết chụp ở đâu? Có bản đồ</h2>
+  <section class="section wrap" id="danh-gia">
+    <div class="rate" data-rate data-side="tomato" data-empty>
+      <div class="rate-txt">
+        <h2>Ưng thì ném cà chua, chưa ưng thì ném gạch</h2>
+        <p class="lead">DartNow không chấm 5 sao. Chụp xong, bạn chọn một bên rồi ném. Càng ưng thì ném càng nhiều, tối đa 10 lần. Bạn ném thử xem.</p>
+        <div class="pads" role="group" aria-label="Thử đánh giá một buổi chụp">
+          <button type="button" class="pad" data-throw="tomato"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-tomato" /></svg><span>Ném cà chua<small>Hài lòng</small></span></button>
+          <button type="button" class="pad" data-throw="brick"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-brick" /></svg><span>Ném gạch<small>Chưa hài lòng</small></span></button>
+        </div>
+        <div class="reasons" data-reasons hidden>
+          <p id="ly-do">Ném gạch thì phải nói lý do:</p>
+          <div role="group" aria-labelledby="ly-do">{['Đến trễ', 'Ảnh không như mẫu', 'Giao ảnh chậm', 'Thái độ', 'Đổi giá', 'Khác'].map((t) => <button type="button" class="chip" aria-pressed="false">{t}</button>)}</div>
+        </div>
+        <p class="sr" role="status" data-say></p>
+      </div>
+      <div class="rate-stage">
+        <div class="score" aria-hidden="true"><strong data-count></strong><span data-level>Chưa ném gì</span><div class="pips">{Array.from({ length: 10 }, () => <i />)}</div></div>
+        <div class="flat" aria-hidden="true">{Array.from({ length: 10 }, () => <svg viewBox="0 0 64 64"><use href="#i-tomato" /></svg>)}</div>
+        <canvas aria-hidden="true"></canvas>
+        <button type="button" class="chip" data-reset disabled>Làm lại</button>
+      </div>
     </div>
-    <div class="pair">
-      <article class="tile">
-        <h3>Điểm chụp và chỗ đứng đẹp</h3>
-        <p>Xem nơi đang vào mùa, chỗ đứng chụp, độ cao và đường đi bộ trên bản đồ 3D.</p>
-        <Phone src={banDo} alt="Bản đồ Bà Nà Hills với 8 chỗ đứng chụp, độ cao từng chỗ và đường đi bộ." />
-      </article>
-      <article class="tile">
+    <dl class="rules">
+      <div><dt>Hồ sơ hiện % cà chua</dt><dd>Cứ 100 lượt đánh giá có 94 lượt cà chua thì hồ sơ ghi 94%. Thợ có dưới 5 đánh giá thì ghi là Mới.</dd></div>
+      <div><dt>Gạch cũng công khai</dt><dd>Người sau đọc được vì sao bạn chưa ưng, còn thợ biết chỗ nào cần sửa.</dd></div>
+      <div><dt>Mỗi buổi chụp ném một lần</dt><dd>Chỉ người đã đặt chụp mới được ném, sau khi đồng ý ảnh. Gửi rồi thì không sửa, không xoá.</dd></div>
+    </dl>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-tomato" viewBox="0 0 64 64">
+        <path fill="#d92a1c" d="M32 17c-6-4-24-2-25 17-1 14 11 24 25 24s26-10 25-24c-1-19-19-21-25-17Z" /><path fill="#ff6a55" d="M15 27c2-4 6-6 10-6-5 3-8 7-9 12-2-1-2-4-1-6Z" />
+        <path fill="#4c8a2b" d="M32 17c-5-4-12-4-17 0 5 0 8 2 11 4-2 3-2 6-1 9 3-3 5-5 7-8 2 3 4 5 7 8 1-3 1-6-1-9 3-2 6-4 11-4-5-4-12-4-17 0Z" /><path fill="none" stroke="#3b6f20" stroke-width="4" stroke-linecap="round" d="M32 17c0-4 1-7 4-10" />
+      </symbol>
+      <symbol id="i-brick" viewBox="0 0 64 64">
+        <path fill="#e0683a" d="M4 27 22 14l38 11-17 14Z" /><path fill="#b8451f" d="m4 27 39 12v14L4 41Z" /><path fill="#8c3216" d="M43 39 60 25v14L43 53Z" />
+        <g fill="#8c3216"><ellipse cx="21" cy="24" rx="4" ry="2.2" /><ellipse cx="32" cy="27" rx="4" ry="2.2" /><ellipse cx="43" cy="30" rx="4" ry="2.2" /></g>
+      </symbol>
+    </svg>
+  </section>
+
+  <section class="land" id="ban-do" data-land>
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap land-in">
+      <div class="land-txt">
+        <h2>Bản đồ 3D về nơi chụp ảnh</h2>
+        <p class="lead">Xem nơi đang vào mùa, chỗ đứng chụp, độ cao và đường đi bộ. Tới nơi là biết đứng đâu, khỏi đi vòng vòng.</p>
+      </div>
+      <Phone name="ban-do" alt="Bản đồ Bà Nà Hills với 8 chỗ đứng chụp, độ cao từng chỗ và đường đi bộ." />
+    </div>
+  </section>
+
+  <section class="wrap">
+    <article class="tile">
+      <div>
         <h3>Sự kiện và vé vào cửa</h3>
         <p>Đi photo walk, dự workshop, mua vé vào điểm chụp. Vé là mã QR ngay trong app.</p>
-        <Phone src={ve} alt="Vé photo walk với mã QR, giờ hẹn và nút chỉ đường." />
-      </article>
-    </div>
+      </div>
+      <Phone name="ve-su-kien" alt="Vé photo walk với mã QR, giờ hẹn và nút chỉ đường." />
+    </article>
   </section>
 
   <section class="section wrap" id="cho-tho">
@@ -138,7 +178,7 @@ const faq = [
         </dl>
         <p class="muted" style="margin-top:32px">Để nhận đơn, bạn xác minh số điện thoại, danh tính và đóng phí xác minh một lần: thợ ảnh 99.000đ, studio 299.000đ, không hoàn lại.</p>
       </div>
-      <Phone src={thuNhap} alt="Màn hình Thu nhập: số tiền đang giữ, chờ chi trả và đã nhận, kèm thuế khấu trừ từng khoản." />
+      <Phone name="thu-nhap" alt="Màn hình Thu nhập: số tiền đang giữ, chờ chi trả và đã nhận, kèm thuế khấu trừ từng khoản." />
     </div>
   </section>
 
@@ -163,3 +203,16 @@ const faq = [
     </div>
   </section>
 </Base>
+
+<script>
+  import { whenNear } from '../scripts/near';
+  import { initRate } from '../scripts/rate';
+  const on = (sel: string, run: (el: HTMLElement) => Promise<unknown>) => {
+    const el = document.querySelector<HTMLElement>(sel);
+    whenNear(el, () => run(el!));
+  };
+  on('[data-hero]', async (el) => (await import('../scripts/hero')).initHero(el));
+  on('[data-land]', async (el) => (await import('../scripts/terrain')).initTerrain(el));
+  const rate = document.querySelector<HTMLElement>('[data-rate]');
+  if (rate) initRate(rate);
+</script>
