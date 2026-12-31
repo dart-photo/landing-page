@@ -13,8 +13,8 @@ npm run build && npm run check   # build rồi kiểm tra liên kết, ảnh, ti
 ## Trước khi ra mắt
 
 1. Điền các giá trị `null` trong [src/site.ts](src/site.ts): đơn vị vận hành, địa chỉ, mã số thuế, email, đơn vị giữ tiền, nơi đặt máy chủ, link cửa hàng. Nhãn "Chưa có: …" tự mất.
-2. Điền thời gian nhận tiền hoàn trong `src/pages/hoan-huy.astro`.
-3. Nhờ luật sư rà soát bốn trang pháp lý. Khi các trường bắt buộc đã đủ, nhãn "Bản nháp" và `noindex` tự mất, nên chỉ điền sau khi văn bản đã được duyệt.
+2. Bổ sung mục 4 (phí, thanh toán, hoàn tiền) trong `src/pages/dieu-khoan.astro`. Trang không nêu tiền và giá ở nơi nào khác.
+3. Nhờ luật sư rà soát ba trang pháp lý. Khi các trường bắt buộc đã đủ, nhãn "Bản nháp" và `noindex` tự mất, nên chỉ điền sau khi văn bản đã được duyệt.
 
 ## Nguồn nội dung
 

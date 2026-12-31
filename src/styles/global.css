@@ -9,7 +9,7 @@
   --accent-text: #3e5522; --focus: #597931;
   --mint: #00cc99; --night: #031a0d; --night-2: #0a2414; --on-night: #f7f7f7; --on-night-2: #c9d3cb;
   --note: #fbf0c4; --on-note: #4d3b00; --sun: #ffe6bf; --teal: #bff2e4; --leaf: #dce5ce; --wing-1: #ffc266; --wing-2: #66e0c2;
-  --money: #031a0d; --money-line: #2a4434; --shadow: rgba(3, 26, 13, .2);
+  --shadow: rgba(3, 26, 13, .2);
   --rate-tomato: #fde0d6; --rate-brick: #f2dfcf; --tomato: #b3281b; --brick: #8f4a26; --glass: rgba(255, 255, 255, .86);
   --display: 'Fraunces Variable', Georgia, serif;
   --body: 'Be Vietnam Pro', system-ui, sans-serif;
@@ -21,7 +21,7 @@
   --ink: #f7f7f7; --ink-2: #bccabf; --line: #21402d;
   --accent-text: #4fdcb8; --focus: #00cc99;
   --note: #3a3108; --on-note: #ffe9a0; --sun: #3a2a0c; --teal: #0a3a2e; --leaf: #1d3317; --wing-1: #5a3a08; --wing-2: #0b4a3a;
-  --money: #0a2817; --money-line: #2f5540; --shadow: rgba(0, 0, 0, .5);
+  --shadow: rgba(0, 0, 0, .5);
   --rate-tomato: #321510; --rate-brick: #2f1c10; --tomato: #ff8a78; --brick: #e6a47c; --glass: rgba(10, 36, 20, .86);
 }
 .phone.on-dark, [data-theme='dark'] .phone.on-light { display: none; }
@@ -92,6 +92,8 @@ main:focus { outline: none; }
 .stage-phone { position: relative; width: 280px; margin-bottom: 24px; }
 .stage canvas { position: absolute; inset: 0 -120px; width: calc(100% + 240px); height: 100%; pointer-events: none; opacity: 0; transition: opacity .3s ease-out; }
 .is-3d canvas { opacity: 1 !important; }
+.shoot { position: absolute; padding: 0; border: 0; background: none; border-radius: 28px; cursor: pointer; visibility: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.is-3d .shoot { visibility: visible; }
 .stage-act { position: absolute; bottom: 0; left: 50%; translate: -50% 0; display: flex; gap: 10px; visibility: hidden; white-space: nowrap; }
 .is-3d .stage-act { visibility: visible; }
 
@@ -107,20 +109,6 @@ main:focus { outline: none; }
 .ticks { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
 .ticks li { position: relative; padding-left: 34px; }
 .ticks li::before { content: ''; position: absolute; left: 4px; top: .42em; width: 14px; height: 8px; border: solid var(--focus); border-width: 0 0 3px 3px; rotate: -45deg; }
-
-/* Tiền theo mốc */
-.money { background: var(--money); color: var(--on-night); margin-top: var(--gap); padding-block: clamp(72px, 9vw, 112px); }
-.money .lead { color: var(--on-night-2); }
-.money :focus-visible { outline-color: var(--mint); }
-.steps { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
-.steps li { position: relative; padding-right: 32px; }
-.steps li::before { content: ''; position: absolute; left: 0; right: 0; top: 21px; height: 2px; background: var(--money-line); }
-.steps li:last-child::before { display: none; }
-.amt { position: relative; width: 96px; margin-bottom: 20px; height: 44px; border-radius: 22px; display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; border: 2px solid var(--mint); color: var(--mint); background: var(--money); }
-.amt.paid { background: var(--orange); border-color: var(--orange); color: var(--on-orange); }
-.steps h3 { font-size: 1.3rem; padding-top: 7px; } .steps p { color: var(--on-night-2); margin-top: 6px; max-width: 52ch; }
-.money a { color: var(--mint); }
-.money-note { margin-top: 36px; }
 
 /* Cà chua và gạch */
 .rate { display: grid; grid-template-columns: 1fr 1.15fr; border-radius: 36px; overflow: hidden; background: var(--rate-tomato); transition: background-color .4s ease-out; }
@@ -142,8 +130,7 @@ main:focus { outline: none; }
 .rate-stage > .chip { position: absolute; right: 24px; bottom: 24px; }
 .flat { position: absolute; inset: 240px 40px 90px; display: flex; flex-wrap: wrap; gap: 8px; place-content: center; } .flat svg { width: 84px; height: 84px; opacity: 0; transition: opacity .2s; } .flat [data-on] { opacity: 1; } .is-3d .flat { display: none; }
 .sprite { position: absolute; width: 0; height: 0; }
-.rules { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 48px; }
-.rules dt { font: 600 1.25rem var(--display); } .rules dd { margin: 6px 0 0; color: var(--ink-2); }
+.rate-note { margin: 36px auto 0; text-align: center; font: 600 clamp(1.25rem, 2.2vw, 1.6rem)/1.4 var(--display); max-width: 34ch; text-wrap: balance; }
 
 /* Bản đồ và sự kiện */
 .land { position: relative; margin-top: var(--gap); overflow: hidden; }
@@ -193,7 +180,7 @@ th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; borde
 
 @media (max-width: 960px) {
   .nav-wide { display: none; } .nav-small { display: block; }
-  .hero-in, .way, .pro, .legal, .rate, .rules, .land-in, .tile { grid-template-columns: minmax(0, 1fr); }
+  .hero-in, .way, .pro, .legal, .rate, .land-in, .tile { grid-template-columns: minmax(0, 1fr); }
   .hero-in { padding-block: 40px 0; }
   .stage .wings { width: 700px; }
   .hero-in { padding-bottom: 28px; }
@@ -202,11 +189,6 @@ th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; borde
   .land-in { gap: 380px; min-height: 0; } .land-txt { padding-top: 0; } .land canvas { top: 120px; bottom: auto; height: 640px; }
   .land .phone { margin: 0 auto; clip-path: inset(-20px -40px 40% -40px); margin-bottom: -260px; }
   .tile { height: auto; grid-template-rows: none; padding: 32px 24px 0; gap: 0; } .tile .phone { justify-self: center; margin-bottom: -300px; margin-top: 28px; }
-  .steps { grid-template-columns: 1fr; margin-top: 44px; }
-  .steps li { display: grid; grid-template-columns: 92px 1fr; gap: 20px; padding: 0 0 32px; }
-  .steps li:last-child { padding-bottom: 0; }
-  .steps li::before { left: 45px; right: auto; top: 44px; bottom: 0; width: 2px; height: auto; }
-  .amt { width: auto; margin: 0; }
   .way { margin-top: 56px; } .way:nth-of-type(even) .way-pic { order: 0; }
   .pro .phone { margin-inline: auto; }
   .toc { position: static; border-block: 1px solid var(--line); padding-block: 14px; }
@@ -220,7 +202,6 @@ th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; borde
   .stage .wings { width: 600px; }
   .pad svg { width: 60px; height: 60px; } .rate { border-radius: 28px; } .rate-txt { padding-inline: 20px; } .rate-stage { min-height: 460px; } .flat { inset: 220px 16px 80px; } .flat svg { width: 52px; height: 52px; }
   .btn { width: 100%; } .way-pic { height: 440px; }
-  .steps li { grid-template-columns: 76px 1fr; gap: 16px; } .steps li::before { left: 37px; }
   .pro dl, .facts div { grid-template-columns: 1fr; } .faq p { padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

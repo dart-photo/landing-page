@@ -123,6 +123,13 @@ export async function initHero(box: HTMLElement) {
     camBase.set(center.x - r.width / PX / 2 - (small ? -0.12 : 0.05), center.y - r.height / PX / 2 + (small ? 0.75 : 1.15), 1.5);
     cam.g.scale.setScalar(small ? 0.62 : 0.82);
     place(0, 0);
+    // Nút thật nằm đúng chỗ máy ảnh 3D để bấm được bằng chuột, chạm và bàn phím.
+    const zoom = st.camera.position.z / (st.camera.position.z - camBase.z), side = cam.g.scale.x * zoom * PX;
+    Object.assign(shoot.style, {
+      width: `${side * 2.5}px`, height: `${side * 2}px`,
+      left: `${canvas.offsetLeft + w / 2 + camBase.x * zoom * PX - side * 1.25}px`,
+      top: `${canvas.offsetTop + h / 2 - camBase.y * zoom * PX - side}px`,
+    });
   }
 
   const fire = () => {

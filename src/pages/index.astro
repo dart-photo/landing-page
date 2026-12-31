@@ -6,12 +6,9 @@ import { site, href } from '../site';
 
 const released = site.android || site.ios;
 const faq = [
-  ['Vì sao phải trả trước 100%?', 'Tiền không đến tay thợ ngay. Đối tác trung gian giữ tiền và chỉ chuyển cho thợ theo hai mốc: sau buổi chụp, và sau khi bạn đồng ý ảnh rồi kiểm tra bộ ảnh gốc trong 48 giờ. Nhờ vậy bạn có chỗ dựa khi ảnh có vấn đề, còn thợ yên tâm nhận lịch.'],
-  ['Tiền của tôi được giữ ở đâu?', 'Một đối tác trung gian thanh toán giữ tiền, không phải DartNow hay thợ. Tiền chỉ được chuyển cho thợ khi tới từng mốc, hoặc hoàn lại cho bạn theo Chính sách huỷ và hoàn tiền.'],
-  ['Huỷ buổi chụp thì được hoàn bao nhiêu?', 'Huỷ trước giờ chụp từ 48 giờ trở lên được hoàn 100%, từ 24 đến 48 giờ hoàn 50%, dưới 24 giờ không hoàn. Nếu thợ huỷ, bạn được hoàn 100%. Chụp ngay có mức riêng, xem ở Chính sách huỷ và hoàn tiền.'],
-  ['Không ai nhận yêu cầu Chụp ngay thì sao?', 'Bạn chọn thêm người để mời lượt mới bằng khoản đã trả, không phải trả lại lần nữa. Nếu không muốn đợi, bạn huỷ yêu cầu và được hoàn 100%.'],
-  ['Khi nào tôi gọi được cho thợ?', 'Gọi, Zalo và WhatsApp mở sau khi bạn đã thanh toán. Trước đó hai bên nhắn tin trong app. Số điện thoại không hiện công khai.'],
-  ['Muốn sửa ảnh thì làm thế nào?', 'Bạn góp ý ngay trên ảnh mẫu. Số vòng sửa miễn phí ghi trong gói bạn đặt. Hết lượt, bạn có thể đồng ý ảnh, xin thêm một vòng, hoặc mở khiếu nại.'],
+  ['Không ai nhận yêu cầu Chụp ngay thì sao?', 'Bạn chọn thêm người để mời lượt mới. Nếu không muốn đợi, bạn huỷ yêu cầu.'],
+  ['Khi nào tôi gọi được cho thợ?', 'Gọi, Zalo và WhatsApp mở khi lịch chụp đã chốt. Trước đó hai bên nhắn tin trong app. Số điện thoại không hiện công khai.'],
+  ['Muốn sửa ảnh thì làm thế nào?', 'Bạn góp ý ngay trên ảnh mẫu. Số vòng sửa ghi trong gói bạn đặt. Hết lượt, bạn có thể đồng ý ảnh, xin thêm một vòng, hoặc mở khiếu nại.'],
   ['Cà chua và gạch là gì?', 'Đó là cách đánh giá trong DartNow. Cà chua là hài lòng, gạch là chưa hài lòng. Bấm từ 1 đến 10 lần để nói mức độ. Hồ sơ thợ hiện tỉ lệ cà chua. Mỗi buổi chụp chỉ đánh giá một lần và không sửa được.'],
 ];
 ---
@@ -20,7 +17,7 @@ const faq = [
     <div class="wrap hero-in">
       <div class="hero-txt">
         <h1>{site.headline}</h1>
-        <p class="lead">Gọi thợ ảnh ở gần tới chụp ngay, hoặc đặt lịch trước với thợ và studio đã xác minh. Tiền chỉ tới tay thợ theo từng mốc.</p>
+        <p class="lead">Gọi thợ ảnh ở gần tới chụp ngay, hoặc đặt lịch trước với thợ và studio đã xác minh.</p>
         <div class="hero-act">
           {site.android && <a class="btn" href={site.android}>Tải cho Android</a>}
           {site.ios && <a class="btn" href={site.ios}>Tải cho iPhone</a>}
@@ -35,8 +32,8 @@ const faq = [
         </svg>
         <div class="stage-phone"><Phone name="dang-den" eager alt="Màn hình Đang đến: bản đồ có đường đi của thợ tới điểm hẹn, còn khoảng 9 phút." /></div>
         <canvas aria-hidden="true"></canvas>
+        <button type="button" class="shoot" data-shoot aria-label="Bấm máy ảnh"></button>
         <div class="stage-act">
-          <button type="button" class="chip" data-shoot>Bấm máy thử</button>
           <button type="button" class="chip round" data-pause aria-pressed="false" aria-label="Tạm dừng chuyển động">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="i-play" d="M8 5v14l11-7z" /></svg>
           </button>
@@ -47,8 +44,8 @@ const faq = [
 
   <section class="section wrap" id="tinh-nang">
     <div class="head">
-      <h2>Ba cách để có người chụp cho bạn</h2>
-      <p class="lead">Cần ngay, đã có lịch, hay chưa biết chọn ai: mỗi trường hợp có một lối đi riêng.</p>
+      <h2>Mở app ra là book chụp ảnh</h2>
+      <p class="lead">Tại các event, nơi công cộng, mặc một chiếc váy xinh mà không có một bức ảnh đẹp thì thật là tiếc nuối.</p>
     </div>
 
     <div class="way">
@@ -56,9 +53,9 @@ const faq = [
         <h3>Chụp ngay</h3>
         <p>Đang ở công viên, quán cà phê hay giữa chuyến đi mà muốn có ảnh đẹp? Chọn gói, chọn điểm hẹn rồi mời thợ quanh bạn.</p>
         <ul class="ticks">
-          <li>Biết giá trước khi gửi lời mời</li>
-          <li>Mời từ 1 đến 5 thợ cùng lúc, người nhận đầu tiên sẽ tới</li>
-          <li>Theo dõi thợ trên bản đồ và giờ đến dự kiến</li>
+          <li>Giá cả thoả thuận</li>
+          <li>Được chọn nháy ưng ý</li>
+          <li>Tìm nhau dễ dàng thông qua chia sẻ vị trí</li>
         </ul>
       </div>
       <div class="way-pic sun"><Phone name="chup-ngay" alt="Màn hình Chụp ngay: chọn điểm hẹn, gói 30 phút, 1 giờ hoặc 2 giờ, và kiểu chụp." /></div>
@@ -70,8 +67,7 @@ const faq = [
         <p>Dành cho kỷ yếu, ảnh cưới, ảnh gia đình hay bất kỳ ngày nào bạn đã định. Xem hồ sơ, chọn gói, chốt ngày giờ và địa điểm.</p>
         <ul class="ticks">
           <li>Chọn thợ ảnh cá nhân hoặc studio</li>
-          <li>Thêm thợ dự phòng, phòng khi người đầu tiên không nhận</li>
-          <li>Xem ảnh mẫu và góp ý trước khi nhận bộ ảnh gốc</li>
+          <li>Ảnh sửa đẹp mới nhận</li>
         </ul>
       </div>
       <div class="way-pic mint"><Phone name="ban-giao" alt="Màn hình Bàn giao: 12 ảnh mẫu có watermark, link ảnh gốc còn khoá, nút Đồng ý ảnh và Yêu cầu chỉnh sửa." /></div>
@@ -79,29 +75,15 @@ const faq = [
 
     <div class="way">
       <div class="way-txt">
-        <h3>Đăng việc, nhận báo giá</h3>
-        <p>Chưa biết chọn ai? Mô tả buổi chụp và ngân sách, thợ và studio phù hợp sẽ gửi báo giá cho bạn.</p>
+        <h3>Lên kèo, nhận báo giá</h3>
+        <p>Chưa biết chọn ai? Mô tả buổi chụp, thợ và studio phù hợp sẽ gửi báo giá cho bạn.</p>
         <ul class="ticks">
-          <li>So giá, số ảnh, ngày giao và số lần sửa trên một màn hình</li>
+          <li>So số ảnh, ngày giao và số lần sửa trên một màn hình</li>
           <li>Mời thêm người bạn thích vào báo giá</li>
-          <li>Chọn xong, báo giá trở thành lịch chụp</li>
+          <li>Quẹt phải để book lịch chụp</li>
         </ul>
       </div>
-      <div class="way-pic leaf"><Phone name="bao-gia" alt="Màn hình 5 báo giá: mỗi thẻ có giá, số ảnh chỉnh, số ngày giao và số lần sửa." /></div>
-    </div>
-  </section>
-
-  <section class="money" id="thanh-toan">
-    <div class="wrap">
-        <h2>Ảnh đến tay tiền ngay về túi</h2>
-        <p class="lead" style="margin-top:18px">Bạn trả đủ khi đặt, nhưng tiền do một đối tác trung gian thanh toán giữ. Mặc định, thợ nhận một nửa sau buổi chụp và một nửa sau khi bạn duyệt ảnh.</p>
-        <ol class="steps">
-          <li><span class="amt">100%</span><div><h3>Bạn đặt, tiền được giữ</h3><p>Trả bằng chuyển khoản QR, MoMo hoặc ZaloPay. Đối tác trung gian giữ tiền, thợ chưa nhận khoản nào.</p></div></li>
-          <li><span class="amt paid">50%</span><div><h3>Chụp xong</h3><p>Mốc đầu chuyển cho thợ sau 24 giờ, nếu bạn không báo vấn đề.</p></div></li>
-          <li><span class="amt">Duyệt</span><div><h3>Bạn xem và góp ý</h3><p>Thợ gửi bạn vài tấm xem trước, có đóng dấu chìm. Ưng thì bấm đồng ý để mở trọn bộ ảnh gốc. Bạn bận quên trả lời thì sau 3 ngày ảnh tự mở.</p></div></li>
-          <li><span class="amt paid">50%</span><div><h3>Kiểm tra bộ ảnh gốc</h3><p>Bạn có 48 giờ để báo thiếu ảnh hay link hỏng. Hết hạn mà mọi thứ ổn, mốc cuối mới được chuyển.</p></div></li>
-        </ol>
-        <p class="money-note"><a href={href('hoan-huy/')}>Xem đủ các mức huỷ và hoàn tiền</a></p>
+      <div class="way-pic leaf"><Phone name="dang-viec" alt="Màn hình Đăng việc: chọn loại buổi chụp, tiêu đề, mô tả và ảnh tham khảo." /></div>
     </div>
   </section>
 
@@ -116,7 +98,7 @@ const faq = [
         </div>
         <div class="reasons" data-reasons hidden>
           <p id="ly-do">Ném gạch thì phải nói lý do:</p>
-          <div role="group" aria-labelledby="ly-do">{['Đến trễ', 'Ảnh không như mẫu', 'Giao ảnh chậm', 'Thái độ', 'Đổi giá', 'Khác'].map((t) => <button type="button" class="chip" aria-pressed="false">{t}</button>)}</div>
+          <div role="group" aria-labelledby="ly-do">{['Đến trễ', 'Ảnh không như mẫu', 'Giao ảnh chậm', 'Thái độ', 'Khác'].map((t) => <button type="button" class="chip" aria-pressed="false">{t}</button>)}</div>
         </div>
         <p class="sr" role="status" data-say></p>
       </div>
@@ -127,11 +109,7 @@ const faq = [
         <button type="button" class="chip" data-reset disabled>Làm lại</button>
       </div>
     </div>
-    <dl class="rules">
-      <div><dt>Hồ sơ hiện % cà chua</dt><dd>Cứ 100 lượt đánh giá có 94 lượt cà chua thì hồ sơ ghi 94%. Thợ có dưới 5 đánh giá thì ghi là Mới.</dd></div>
-      <div><dt>Gạch cũng công khai</dt><dd>Người sau đọc được vì sao bạn chưa ưng, còn thợ biết chỗ nào cần sửa.</dd></div>
-      <div><dt>Mỗi buổi chụp ném một lần</dt><dd>Chỉ người đã đặt chụp mới được ném, sau khi đồng ý ảnh. Gửi rồi thì không sửa, không xoá.</dd></div>
-    </dl>
+    <p class="rate-note">Mức độ hài lòng dựa vào số cà chua trong giỏ. Xin hãy đánh giá tốt.</p>
     <svg class="sprite" aria-hidden="true">
       <symbol id="i-tomato" viewBox="0 0 64 64">
         <path fill="#d92a1c" d="M32 17c-6-4-24-2-25 17-1 14 11 24 25 24s26-10 25-24c-1-19-19-21-25-17Z" /><path fill="#ff6a55" d="M15 27c2-4 6-6 10-6-5 3-8 7-9 12-2-1-2-4-1-6Z" />
@@ -159,7 +137,7 @@ const faq = [
     <article class="tile">
       <div>
         <h3>Sự kiện và vé vào cửa</h3>
-        <p>Đi photo walk, dự workshop, mua vé vào điểm chụp. Vé là mã QR ngay trong app.</p>
+        <p>Đi photo walk, dự workshop, lấy vé vào điểm chụp. Vé là mã QR ngay trong app.</p>
       </div>
       <Phone name="ve-su-kien" alt="Vé photo walk với mã QR, giờ hẹn và nút chỉ đường." />
     </article>
@@ -169,16 +147,15 @@ const faq = [
     <div class="pro">
       <div>
         <h2>Bạn là thợ ảnh hay studio?</h2>
-        <p class="lead" style="margin-top:18px">Khách đã trả tiền trước khi bạn lên đường. Bạn lo chụp, app lo lịch, tiền và bàn giao.</p>
+        <p class="lead" style="margin-top:18px">Bạn lo chụp, app lo lịch hẹn và bàn giao ảnh.</p>
         <dl>
-          <div><dt>Nhận việc quanh bạn</dt><dd>Bật Live Shutter khi rảnh để nhận lời mời Chụp ngay ở gần.</dd></div>
-          <div><dt>Giá theo từng ngày</dt><dd>Tự đặt gói, dịch vụ đi kèm và giá riêng cho cuối tuần, mùa cao điểm.</dd></div>
-          <div><dt>Hoa hồng hiện là 0%</dt><dd>Nếu sau này có thu, DartNow báo trước 30 ngày và chỉ áp dụng cho đơn mới.</dd></div>
-          <div><dt>Studio quản lý cả đội</dt><dd>Giao việc cho thành viên, xem lịch và thu nhập của studio trên web.</dd></div>
+          <div><dt>Nhận việc quanh bạn</dt><dd>Live booking</dd></div>
+          <div><dt>Gói dịch vụ</dt><dd>Gói dịch vụ linh động, công khai, rõ ràng, minh bạch</dd></div>
+          <div><dt>Có phần mềm quản lý booking cho studio</dt><dd>Giao việc cho thành viên và xem lịch của cả đội trên web.</dd></div>
         </dl>
-        <p class="muted" style="margin-top:32px">Để nhận đơn, bạn xác minh số điện thoại, danh tính và đóng phí xác minh một lần: thợ ảnh 99.000đ, studio 299.000đ, không hoàn lại.</p>
+        <p class="muted" style="margin-top:32px">Đăng nhập với một cú click</p>
       </div>
-      <Phone name="thu-nhap" alt="Màn hình Thu nhập: số tiền đang giữ, chờ chi trả và đã nhận, kèm thuế khấu trừ từng khoản." />
+      <Phone name="cong-viec" alt="Màn hình Công việc của studio: buổi chụp chờ giao thợ và yêu cầu đổi thợ của khách." />
     </div>
   </section>
 
@@ -187,13 +164,10 @@ const faq = [
     <dl class="facts">
       <div><dt>Tên ứng dụng</dt><dd>{site.name}</dd></div>
       <div><dt>Dành cho</dt><dd>Người cần chụp ảnh, thợ ảnh, nhiếp ảnh gia, studio và người tổ chức sự kiện</dd></div>
-      <div><dt>Nền tảng</dt><dd>Android trước, iPhone sau. Studio có thêm trang quản lý trên web</dd></div>
       <div><dt>Ngôn ngữ</dt><dd>Tiếng Việt</dd></div>
-      <div><dt>Thanh toán</dt><dd>Chuyển khoản QR, MoMo, ZaloPay</dd></div>
       <div><dt>Tình trạng</dt><dd>{released ? 'Đã phát hành' : 'Đang hoàn thiện, chưa phát hành'}</dd></div>
       <div><dt>Đơn vị vận hành</dt><dd><Fact value={site.operator} label="tên đơn vị" /></dd></div>
     </dl>
-    <p class="muted" style="margin-top:18px">Màn hình trên trang là bản thiết kế với tên, giá và số liệu mẫu.</p>
   </section>
 
   <section class="section wrap" id="hoi-dap">

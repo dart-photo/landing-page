@@ -6,7 +6,7 @@ export const site = {
   name: 'DartNow',
   headline: 'Bạn alo là có ngay photo',
   description:
-    'DartNow giúp bạn gọi thợ ảnh ở gần tới chụp ngay, hoặc đặt lịch với thợ và studio đã xác minh. Tiền chỉ chuyển cho thợ theo từng mốc.',
+    'DartNow giúp bạn gọi thợ ảnh ở gần tới chụp ngay, hoặc đặt lịch với thợ và studio đã xác minh.',
   operator: 'Dart-Photo-Co' as string | null,
   address: null as string | null,
   taxCode: null as string | null,
@@ -18,7 +18,7 @@ export const site = {
   /** Link cửa hàng; có link thì trang chủ tự hiện nút tải. */
   android: null as string | null,
   ios: null as string | null,
-  legalUpdated: '26/12/2026',
+  legalUpdated: '31/12/2026',
 };
 
 /** Còn thiếu thông tin bắt buộc thì trang pháp lý là bản nháp và không cho lập chỉ mục. */

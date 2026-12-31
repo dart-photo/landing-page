@@ -8,7 +8,6 @@ interface Props { title: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex = false } = Astro.props;
 const nav = [
   ['#tinh-nang', 'Tính năng'],
-  ['#thanh-toan', 'Thanh toán'],
   ['#danh-gia', 'Cà chua và gạch'],
   ['#cho-tho', 'Cho thợ và studio'],
   ['#hoi-dap', 'Hỏi đáp'],
@@ -70,12 +69,11 @@ const nav = [
         <nav aria-label="Pháp lý">
           <a href={href('dieu-khoan/')}>Điều khoản sử dụng</a>
           <a href={href('quyen-rieng-tu/')}>Chính sách quyền riêng tư</a>
-          <a href={href('hoan-huy/')}>Chính sách huỷ và hoàn tiền</a>
           <a href={href('xoa-tai-khoan/')}>Xoá tài khoản</a>
         </nav>
         <dl>
           <div><dt>Đơn vị vận hành</dt><dd><Fact value={site.operator} label="tên đơn vị" /></dd></div>
-          <div><dt>Hỗ trợ</dt><dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Fact value={null} label="email hỗ trợ" />}</dd></div>
+          <div><dt>Tác giả</dt><dd>Tony.H</dd></div>
         </dl>
       </div>
     </footer>
